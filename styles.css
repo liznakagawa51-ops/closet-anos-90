@@ -1,0 +1,1234 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@600;700&family=VT323&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --win-white: #ffffff;
+  --win-shell: #f1f5fb;           /* Azul Clarinho Windows 95 Shell */
+  --win-shell-lilac: #f5f2eb;     /* Bege Suave Windows 95 */
+  --win-hi: #ffffff;              /* Borda 3D Superior/Esquerda (Luz) */
+  --win-mid: #dbe6f7;             /* Face do Botão 3D */
+  --win-shadow: #8fa3c4;          /* Sombra 3D Interna Azulada */
+  --win-dkshadow: #334a78;        /* Sombra 3D Externa Azul Escuro */
+  --pink-pastel: #dce8ff;         /* Azul Suave Pastel */
+  --pink-accent: #1d4ed8;         /* Azul Royal */
+  --pink-deep: #1e3a8a;           /* Azul Royal Profundo */
+  --lilac-pastel: #efe9de;        /* Bege Claro */
+  --lilac-accent: #64748b;        /* Cinza Ardósia */
+  --lilac-deep: #475569;          /* Cinza Escuro */
+  --text-main: #1e293b;
+  --text-soft: #475569;
+  --text-muted: #64748b;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Tahoma', 'MS Sans Serif', 'Quicksand', sans-serif;
+  --font-pixel: 'Space Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Papel de Parede Desktop Windows 95 Animal Print de Zebra */
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' fill='%23ffffff'/%3E%3Cg fill='%231e2430' opacity='0.88'%3E%3Cpath d='M0,18 C32,26 52,5 85,18 C118,31 154,8 220,20 L220,38 C162,25 124,47 84,33 C45,19 28,42 0,34 Z'/%3E%3Cpath d='M0,62 C44,48 76,78 122,60 C160,45 186,68 220,58 L220,76 C182,86 156,64 118,78 C72,95 40,66 0,80 Z'/%3E%3Cpath d='M0,108 C28,124 64,96 105,112 C142,126 178,98 220,114 L220,132 C175,118 140,144 100,128 C60,112 26,138 0,126 Z'/%3E%3Cpath d='M0,154 C40,142 74,172 118,156 C160,140 186,166 220,152 L220,172 C182,184 156,158 114,174 C70,190 36,160 0,172 Z'/%3E%3Cpath d='M0,198 C35,212 68,188 110,202 C152,216 184,190 220,204 L220,220 L0,220 Z'/%3E%3Cpath d='M0,0 L220,0 L220,6 C176,12 138,0 92,8 C52,14 24,2 0,6 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  min-height: 100vh;
+  padding-bottom: 5.5rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Utilitários 3D Clássicos do Windows 95 */
+.win95-outset {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 #fff7fb;
+}
+
+.win95-inset {
+  background: var(--win-white);
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  box-shadow: inset 1px 1px 0 var(--win-dkshadow);
+}
+
+/* Faixa Superior Sistema Operacional Windows 95 Fashion */
+.ribbon-90s {
+  background: linear-gradient(90deg, #1d4ed8 0%, #475569 100%);
+  color: #ffffff;
+  border-bottom: 2px solid var(--win-dkshadow);
+  text-align: center;
+  padding: 0.35rem 1rem;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Barra de Topo Estilo Explorer Windows 95 */
+.topbar {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-dkshadow);
+  box-shadow: inset 0 -1px 0 var(--win-shadow), 0 4px 12px rgba(105, 66, 99, 0.12);
+  padding: 0.75rem 0;
+  margin-bottom: 1.35rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.win95-computer-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--pink-pastel), var(--lilac-pastel));
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.brand-tag {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--lilac-deep);
+}
+
+.brand h1 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.05;
+}
+
+.brand h1 span {
+  color: var(--pink-accent);
+  font-style: italic;
+}
+
+/* Menu de Navegação das 4 Áreas estilo Botões 3D Windows 95 */
+.nav-menu-90s {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill-link {
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  padding: 0.45rem 0.9rem;
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  box-shadow: inset -1px -1px 0 var(--win-shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-pill-link:hover {
+  background: var(--pink-pastel);
+}
+
+.nav-pill-link.active,
+.nav-pill-link:active {
+  background: #dce8ff;
+  border-top: 2px solid var(--win-dkshadow);
+  border-left: 2px solid var(--win-dkshadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  box-shadow: inset 1px 1px 0 var(--win-shadow);
+  color: var(--pink-deep);
+}
+
+/* Botões 3D Windows 95 */
+.btn {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  box-shadow: inset -1px -1px 0 var(--win-shadow);
+  background: var(--win-shell);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  transition: transform 0.08s;
+}
+
+.btn:active {
+  border-top: 2px solid var(--win-dkshadow);
+  border-left: 2px solid var(--win-dkshadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  transform: translate(1px, 1px);
+}
+
+.btn-pink {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 var(--pink-deep);
+}
+
+.btn-pink:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #1e40af 100%);
+}
+
+.btn-lilac {
+  background: var(--lilac-pastel);
+  color: var(--lilac-deep);
+}
+
+.btn-lilac:hover {
+  background: #e2d9c8;
+}
+
+.btn-white {
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+.btn-white:hover {
+  background: var(--win-shell);
+}
+
+.btn-sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   JANELA CLÁSSICA WINDOWS 95 / 98 DELICADA
+   ========================================================================== */
+.page-section {
+  margin-bottom: 2rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.window-90s {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  box-shadow: inset -1px -1px 0 var(--win-shadow), 4px 4px 0 rgba(105, 66, 99, 0.18);
+  padding: 3px;
+}
+
+.window-titlebar {
+  background: linear-gradient(90deg, #1d4ed8 0%, #64748b 100%);
+  color: #ffffff;
+  padding: 0.35rem 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+.window-title-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow: hidden;
+}
+
+.window-title {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 rgba(46, 26, 48, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Botões Clássicos [ _ ] [ □ ] [ X ] do Windows 95 */
+.win95-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.win95-ctrl-btn {
+  width: 20px;
+  height: 18px;
+  background: var(--win-shell);
+  border-top: 1.5px solid var(--win-hi);
+  border-left: 1.5px solid var(--win-hi);
+  border-right: 1.5px solid var(--win-dkshadow);
+  border-bottom: 1.5px solid var(--win-dkshadow);
+  color: var(--text-main);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.win95-ctrl-btn:active {
+  border-top: 1.5px solid var(--win-dkshadow);
+  border-left: 1.5px solid var(--win-dkshadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+}
+
+/* Barra de Menu Arquivo / Editar / Exibir / Ajuda */
+.win95-menubar {
+  background: var(--win-shell);
+  border-bottom: 1px solid var(--win-shadow);
+  padding: 0.25rem 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--text-main);
+}
+
+.win95-menu-items {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.win95-menu-items span u {
+  text-decoration: underline;
+}
+
+.window-body {
+  padding: 1rem;
+  background: var(--win-shell);
+}
+
+/* Barra de Status Inferior da Janela Windows 95 */
+.win95-statusbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  padding-top: 3px;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+.win95-status-cell {
+  background: #e6eef9;
+  border-top: 1.5px solid var(--win-shadow);
+  border-left: 1.5px solid var(--win-shadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+  padding: 0.2rem 0.55rem;
+}
+
+/* ==========================================================================
+   1. INÍCIO: APRESENTAÇÃO DO SITE E BOTÃO "MONTAR MEU LOOK"
+   ========================================================================== */
+.hero-inicio-inner {
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 1.6rem;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  background-image:
+    linear-gradient(90deg, rgba(191, 219, 254, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(219, 234, 254, 0.35) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  background: var(--lilac-pastel);
+  color: var(--lilac-deep);
+  border: 1px solid var(--win-dkshadow);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  margin-bottom: 0.7rem;
+}
+
+.hero-inicio-content h2 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+}
+
+.hero-inicio-content h2 span {
+  color: var(--pink-accent);
+  font-style: italic;
+}
+
+.hero-inicio-content p {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.hero-steps-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.hero-step-chip {
+  background: var(--win-shell);
+  border-top: 1.5px solid var(--win-hi);
+  border-left: 1.5px solid var(--win-hi);
+  border-right: 1.5px solid var(--win-dkshadow);
+  border-bottom: 1.5px solid var(--win-dkshadow);
+  color: var(--text-main);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+}
+
+.btn-cta-hero {
+  font-size: 0.92rem;
+  padding: 0.75rem 1.65rem;
+}
+
+.hero-showcase-collage {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.hero-collage-item {
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.45rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero-collage-item img {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+}
+
+.hero-collage-item span {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--lilac-deep);
+}
+
+/* ==========================================================================
+   2. CLOSET: CATÁLOGO DE ROUPAS DISPONÍVEIS
+   ========================================================================== */
+.closet-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.catalog-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  background: #e9f0fb;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.65rem 0.85rem;
+}
+
+/* ==========================================================================
+   3. MONTAGEM: ESPAÇO PARA COMBINAR AS PEÇAS
+   ========================================================================== */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.tab-btn {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.55rem 0.4rem;
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  text-align: center;
+}
+
+.tab-btn span.step-num {
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--lilac-deep);
+}
+
+.tab-btn:hover {
+  background: var(--pink-pastel);
+}
+
+.tab-btn.active {
+  background: linear-gradient(180deg, var(--pink-pastel) 0%, var(--lilac-pastel) 100%);
+  border-top: 2px solid var(--win-dkshadow);
+  border-left: 2px solid var(--win-dkshadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  color: var(--pink-deep);
+}
+
+.subfilter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: #e9f0fb;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.subfilter-pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.sub-pill {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  background: var(--win-shell);
+  border-top: 1.5px solid var(--win-hi);
+  border-left: 1.5px solid var(--win-hi);
+  border-right: 1.5px solid var(--win-dkshadow);
+  border-bottom: 1.5px solid var(--win-dkshadow);
+  color: var(--text-main);
+}
+
+.sub-pill.active {
+  background: var(--pink-accent);
+  color: #ffffff;
+  border-top: 1.5px solid var(--win-dkshadow);
+  border-left: 1.5px solid var(--win-dkshadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+}
+
+/* Cards de Peças estilo Janelinha de Arquivo Windows 95 */
+.wardrobe-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.piece-card {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  position: relative;
+}
+
+.piece-card:hover {
+  background: #e4edfc;
+}
+
+.piece-card.selected {
+  background: linear-gradient(180deg, var(--pink-pastel) 0%, var(--lilac-pastel) 100%);
+  outline: 2px dotted var(--pink-deep);
+  outline-offset: -5px;
+}
+
+.piece-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem;
+}
+
+.piece-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.piece-style-badge {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.14rem 0.45rem;
+  text-transform: uppercase;
+  border: 1px solid var(--win-dkshadow);
+}
+
+.badge-pink {
+  background: var(--pink-pastel);
+  color: var(--pink-deep);
+}
+
+.badge-lilac {
+  background: var(--lilac-pastel);
+  color: var(--lilac-deep);
+}
+
+.badge-plaid {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--pink-pastel),
+    var(--pink-pastel) 6px,
+    var(--lilac-pastel) 6px,
+    var(--lilac-pastel) 12px
+  );
+  color: var(--text-main);
+}
+
+.badge-white {
+  background: #ffffff;
+  color: var(--text-soft);
+}
+
+.selected-check {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  background: var(--pink-accent);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.14rem 0.45rem;
+  border: 1px solid var(--win-dkshadow);
+}
+
+.piece-info {
+  padding: 0.65rem 0.35rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.piece-info h3 {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.22;
+}
+
+.piece-info p {
+  font-size: 0.74rem;
+  color: var(--text-soft);
+}
+
+.piece-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px dotted var(--win-shadow);
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+/* ==========================================================================
+   ESPELHO VIRTUAL WINDOWS 95 (COMBINAÇÃO COMPLETA)
+   ========================================================================== */
+.mirror-panel {
+  position: sticky;
+  top: 5.2rem;
+}
+
+.match-meter-box {
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.match-badge {
+  background: var(--pink-accent);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--win-dkshadow);
+  white-space: nowrap;
+}
+
+.match-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.plaid-stage {
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.plaid-stage.theme-pink {
+  background-color: #f4f8ff;
+  background-image:
+    linear-gradient(90deg, rgba(147, 197, 253, 0.32) 50%, transparent 50%),
+    linear-gradient(rgba(191, 219, 254, 0.32) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.plaid-stage.theme-lilac {
+  background-color: #faf8f4;
+  background-image:
+    linear-gradient(90deg, rgba(226, 217, 200, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(203, 213, 225, 0.35) 50%, transparent 50%);
+  background-size: 24px 24px;
+}
+
+.outfit-canvas {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 0.7rem;
+  align-items: stretch;
+}
+
+.mannequin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.slot-card {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.slot-card:hover {
+  background: var(--pink-pastel);
+}
+
+.slot-thumb {
+  width: 72px;
+  height: 72px;
+  background: #ffffff;
+  border-top: 1.5px solid var(--win-shadow);
+  border-left: 1.5px solid var(--win-shadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+  object-fit: contain;
+  padding: 0.15rem;
+  flex-shrink: 0;
+}
+
+.slot-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  overflow: hidden;
+}
+
+.slot-label {
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--lilac-deep);
+}
+
+.slot-title {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.18;
+}
+
+.slot-sub {
+  font-size: 0.68rem;
+  color: var(--text-soft);
+}
+
+.accessories-column {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.acc-col-header {
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  text-align: center;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dotted var(--win-dkshadow);
+}
+
+.acc-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.acc-mini-item {
+  background: #ffffff;
+  border-top: 1.5px solid var(--win-shadow);
+  border-left: 1.5px solid var(--win-shadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+  padding: 0.3rem 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.acc-mini-item img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+/* Botões Combinou / Não Combinou / Trocar Peça */
+.verdict-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn-combinou {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #14532d;
+}
+
+.btn-combinou:hover {
+  background: linear-gradient(180deg, #86efac 0%, #15803d 100%);
+}
+
+.btn-nao-combinou {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #881337;
+}
+
+.btn-nao-combinou:hover {
+  background: linear-gradient(180deg, #fda4af 0%, #be123c 100%);
+}
+
+.swap-drawer {
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.swap-drawer.hidden {
+  display: none;
+}
+
+.swap-drawer-title {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.swap-actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.verdict-feedback {
+  font-family: var(--font-pixel);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.4rem 0.55rem;
+  margin-bottom: 0.75rem;
+  border: 1.5px dashed var(--win-dkshadow);
+  background: #ffffff;
+  color: var(--pink-deep);
+}
+
+.verdict-feedback.hidden {
+  display: none;
+}
+
+.save-look-box {
+  background: #e9f0fb;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.save-inputs-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0.45rem;
+}
+
+.save-look-box input,
+.save-look-box select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   4. MEUS LOOKS: COMBINAÇÕES SALVAS
+   ========================================================================== */
+.saved-looks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.saved-look-card {
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.saved-look-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-bottom: 1px dotted var(--win-dkshadow);
+  padding-bottom: 0.45rem;
+}
+
+.saved-look-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.saved-look-occasion {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--lilac-pastel);
+  color: var(--lilac-deep);
+  border: 1px solid var(--win-dkshadow);
+  padding: 0.15rem 0.45rem;
+}
+
+.saved-thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  padding: 0.45rem;
+}
+
+.saved-thumbs-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--lilac-pastel);
+}
+
+.saved-pieces-summary {
+  font-size: 0.73rem;
+  color: var(--text-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.saved-look-actions {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.saved-look-actions .btn {
+  flex: 1;
+}
+
+.toast-msg {
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  text-align: center;
+  min-height: 1rem;
+}
+
+/* ==========================================================================
+   BARRA DE TAREFAS INFERIOR WINDOWS 95 (BOTÃO INICIAR + RELÓGIO 1995)
+   ========================================================================== */
+.win95-taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  box-shadow: 0 -2px 10px rgba(105, 66, 99, 0.15);
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 60;
+}
+
+.win95-taskbar-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.win95-start-btn {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.28rem 0.75rem;
+  background: linear-gradient(90deg, var(--pink-pastel), var(--lilac-pastel));
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  color: var(--text-main);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.win95-task-tab {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  background: var(--win-shell);
+  border-top: 1.5px solid var(--win-hi);
+  border-left: 1.5px solid var(--win-hi);
+  border-right: 1.5px solid var(--win-dkshadow);
+  border-bottom: 1.5px solid var(--win-dkshadow);
+  color: var(--text-main);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.win95-systray {
+  background: #e3ecf9;
+  border-top: 1.5px solid var(--win-shadow);
+  border-left: 1.5px solid var(--win-shadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+  padding: 0.22rem 0.65rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+@media (max-width: 1020px) {
+  .workspace-grid,
+  .hero-inicio-inner {
+    grid-template-columns: 1fr;
+  }
+  .closet-catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mirror-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .category-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wardrobe-items-grid,
+  .closet-catalog-grid,
+  .outfit-canvas,
+  .save-inputs-row {
+    grid-template-columns: 1fr;
+  }
+}

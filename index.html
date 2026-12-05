@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="90s Closet" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Windows 95 Fashion OS — 90s Dream Closet (PWA)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ribbon-90s">
+    🦓 MICROSOFT FASHION WINDOWS 95 • C:\CHER\DREAM_CLOSET.EXE • FUNDO ANIMAL PRINT DE ZEBRA • AZUL ROYAL • BEGE • CINZA • PRETO &amp; BRANCO 💙
+  </div>
+
+  <!-- BARRA SUPERIOR EXPLORER WINDOWS 95 COM AS 4 ÁREAS -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="win95-computer-icon">💻</div>
+        <div>
+          <span class="brand-tag">Windows 95 Fashion Edition • Beverly Hills</span>
+          <h1>90s <span>Dream Closet</span>.exe</h1>
+        </div>
+      </div>
+
+      <!-- Menu das 4 Seções do Site em Botões 3D Windows 95 -->
+      <nav class="nav-menu-90s" aria-label="Navegação Principal Windows 95">
+        <a href="#secInicio" class="nav-pill-link active" data-nav-sec="secInicio">💻 1. Início</a>
+        <a href="#secCloset" class="nav-pill-link" data-nav-sec="secCloset">👗 2. Closet</a>
+        <a href="#secMontagem" class="nav-pill-link" data-nav-sec="secMontagem">✨ 3. Montagem</a>
+        <a href="#secMeusLooks" class="nav-pill-link" data-nav-sec="secMeusLooks">
+          📁 4. Meus Looks (<span id="savedCountBadge">0</span>)
+        </a>
+        <button type="button" id="btnInstallPwa" class="btn btn-pink btn-sm" title="Instalar como aplicativo PWA no celular ou computador">
+          📲 Instalar App
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         1. INÍCIO: APRESENTAÇÃO DO SITE E BOTÃO "MONTAR MEU LOOK"
+         ====================================================================== -->
+    <section id="secInicio" class="page-section window-90s" aria-label="1. Início — Apresentação do Site">
+      <div class="window-titlebar">
+        <div class="window-title-left">
+          <span>💻</span>
+          <h2 class="window-title">C:\WINDOWS95\1_INICIO_BEM_VINDA.EXE — Apresentação do Site</h2>
+        </div>
+        <div class="win95-controls">
+          <span class="win95-ctrl-btn">_</span>
+          <span class="win95-ctrl-btn">□</span>
+          <span class="win95-ctrl-btn">X</span>
+        </div>
+      </div>
+
+      <div class="win95-menubar">
+        <div class="win95-menu-items">
+          <span><u>A</u>rquivo</span>
+          <span><u>E</u>ditar</span>
+          <span><u>E</u>xibir</span>
+          <span><u>F</u>avoritos</span>
+          <span>A<u>j</u>uda</span>
+        </div>
+        <span>💙 Tema: Xadrez Azulado &amp; Branco 95</span>
+      </div>
+
+      <div class="window-body">
+        <div class="hero-inicio-inner">
+          <div class="hero-inicio-content">
+            <span class="hero-eyebrow">1. Início • Sistema Operacional de Moda Anos 90</span>
+            <h2>Bem-vinda ao seu computador de looks <span>Windows 95</span> 💙</h2>
+            <p>
+              Direto de 1995 para a sua tela! Nosso site recria o icônico computador de montagem de looks dos anos 90 com
+              janelas 3D delicadas sobre um fundo <strong>xadrez azulado com branco</strong> e peças em
+              <strong>azul royal, bege e cinza</strong>. Veja todas as roupas no <em>2. Closet</em>, combine blusa,
+              calça/saia/short, sapatos e acessórios na área de <em>3. Montagem</em> e salve suas criações favoritas na pasta <em>4. Meus Looks</em>!
+            </p>
+
+            <div class="hero-steps-badges">
+              <span class="hero-step-chip">👚 1. Escolher Blusa</span>
+              <span class="hero-step-chip">👗 2. Calça, Saia ou Short</span>
+              <span class="hero-step-chip">👠 3. Escolher Sapatos</span>
+              <span class="hero-step-chip">🎀 4. Adicionar Acessórios</span>
+            </div>
+
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+              <a href="#secMontagem" id="btnHeroMontarLook" class="btn btn-pink btn-cta-hero" style="text-decoration:none;">
+                ✨ Montar Meu Look
+              </a>
+              <a href="#secCloset" class="btn btn-white" style="text-decoration:none;">
+                👗 Abrir 2. Closet (Catálogo)
+              </a>
+            </div>
+          </div>
+
+          <!-- Prévia Visual das 4 Categorias no Início -->
+          <div class="hero-showcase-collage" id="heroCollagePreview">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="win95-statusbar">
+        <div class="win95-status-cell">Status: Pronto para montar seu look anos 90 ♡</div>
+        <div class="win95-status-cell">Win95 Fashion OS • 100% Delicado</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. CLOSET: CATÁLOGO DE ROUPAS DISPONÍVEIS
+         ====================================================================== -->
+    <section id="secCloset" class="page-section window-90s" aria-label="2. Closet — Catálogo de Roupas Disponíveis">
+      <div class="window-titlebar">
+        <div class="window-title-left">
+          <span>👗</span>
+          <h2 class="window-title">C:\WINDOWS95\2_CLOSET_CATALOGO.EXE — Catálogo de Roupas Disponíveis</h2>
+        </div>
+        <div class="win95-controls">
+          <span class="win95-ctrl-btn">_</span>
+          <span class="win95-ctrl-btn">□</span>
+          <span class="win95-ctrl-btn">X</span>
+        </div>
+      </div>
+
+      <div class="win95-menubar">
+        <div class="win95-menu-items">
+          <span><u>A</u>rquivo</span>
+          <span><u>C</u>atálogo</span>
+          <span><u>F</u>iltrar</span>
+          <span>A<u>j</u>uda</span>
+        </div>
+        <span id="catalogTotalCount" style="font-weight:700;color:var(--lilac-deep);">21 peças exclusivas</span>
+      </div>
+
+      <div class="window-body">
+        <div class="catalog-filter-bar">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--lilac-deep);">
+            🌸 Clique em qualquer peça ou conjunto abaixo para carregar na janela de 3. Montagem:
+          </span>
+          <div class="subfilter-pills" id="closetFilterPills">
+            <button type="button" class="sub-pill active" data-closet-filter="ALL">Todas as Peças</button>
+            <button type="button" class="sub-pill" data-closet-filter="sets">✨ Conjuntos Xadrez Azul</button>
+            <button type="button" class="sub-pill" data-closet-filter="tops">👚 Blusas</button>
+            <button type="button" class="sub-pill" data-closet-filter="bottoms">👗 Calças, Saias &amp; Shorts</button>
+            <button type="button" class="sub-pill" data-closet-filter="shoes">👢 Sapatos &amp; Botas</button>
+            <button type="button" class="sub-pill" data-closet-filter="accessories">🎀 Acessórios</button>
+          </div>
+        </div>
+
+        <div id="fullClosetGrid" class="closet-catalog-grid">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <div class="win95-statusbar">
+        <div class="win95-status-cell">2. Closet: Catálogo completo carregado</div>
+        <div class="win95-status-cell" id="closetDiskCount">21 objeto(s) únicos no disco C:\</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MONTAGEM: ESPAÇO PARA COMBINAR AS PEÇAS
+         ====================================================================== -->
+    <section id="secMontagem" class="page-section" aria-label="3. Montagem — Espaço para Combinar as Peças">
+      <div class="workspace-grid">
+        <!-- Janela Esquerda da Montagem: Seletor por Passo -->
+        <div class="window-90s">
+          <div class="window-titlebar">
+            <div class="window-title-left">
+              <span>✨</span>
+              <h2 class="window-title" id="currentStepTitle">C:\WINDOWS95\3_MONTAGEM.EXE — Passo 1: Escolha uma Blusa</h2>
+            </div>
+            <div class="win95-controls">
+              <span class="win95-ctrl-btn">_</span>
+              <span class="win95-ctrl-btn">□</span>
+              <span class="win95-ctrl-btn">X</span>
+            </div>
+          </div>
+
+          <div class="win95-menubar">
+            <div class="win95-menu-items">
+              <span><u>P</u>eças</span>
+              <span><u>C</u>ombinar</span>
+              <span><u>S</u>ortear</span>
+            </div>
+            <button type="button" id="btnRandomLook" class="btn btn-lilac btn-sm" title="Sortear uma combinação completa">
+              🎲 Sortear Look 95
+            </button>
+          </div>
+
+          <div class="window-body">
+            <!-- Abas dos Passos da Montagem -->
+            <div class="category-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="tops">
+                <span class="step-num">Passo 1</span>
+                <span>👚 Blusas</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="bottoms">
+                <span class="step-num">Passo 2</span>
+                <span>👗 Calça, Saia ou Short</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="sets">
+                <span class="step-num">Conjuntos</span>
+                <span>✨ Xadrez Azul</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="shoes">
+                <span class="step-num">Passo 3</span>
+                <span>👢 Sapatos &amp; Botas</span>
+              </button>
+              <button type="button" class="tab-btn" data-tab="accessories">
+                <span class="step-num">Passo 4</span>
+                <span>🎀 Acessórios (+Vários)</span>
+              </button>
+            </div>
+
+            <!-- Subfiltro para Calça, Saia ou Short -->
+            <div class="subfilter-bar" id="subfilterBar">
+              <span id="categoryHintText" style="font-size:0.76rem;font-weight:700;color:var(--pink-deep);">
+                ✨ Clique em uma blusa abaixo para combinar no espelho ao lado:
+              </span>
+              <div class="subfilter-pills" id="bottomTypePills" style="display:none;">
+                <button type="button" class="sub-pill active" data-bottom-type="ALL">Todos</button>
+                <button type="button" class="sub-pill" data-bottom-type="Saia">Saias Xadrez</button>
+                <button type="button" class="sub-pill" data-bottom-type="Short">Shorts</button>
+                <button type="button" class="sub-pill" data-bottom-type="Calça">Calças &amp; Jeans</button>
+                <button type="button" class="sub-pill" data-bottom-type="Vestido">Vestidos</button>
+              </div>
+            </div>
+
+            <!-- Grid de Peças do Passo Atual -->
+            <div id="wardrobeGrid" class="wardrobe-items-grid">
+              <!-- Preenchido via JS -->
+            </div>
+          </div>
+
+          <div class="win95-statusbar">
+            <div class="win95-status-cell">3. Montagem: Selecione as peças para atualizar o Espelho</div>
+            <div class="win95-status-cell">Modo: Interativo</div>
+          </div>
+        </div>
+
+        <!-- Janela Direita da Montagem: Espelho da Combinação Completa -->
+        <aside class="window-90s mirror-panel" aria-label="Visualização da Combinação Completa">
+          <div class="window-titlebar">
+            <div class="window-title-left">
+              <span>💖</span>
+              <h2 class="window-title">C:\WINDOWS95\ESPELHO_VIRTUAL.EXE — Combinação Completa</h2>
+            </div>
+            <div class="win95-controls">
+              <span class="win95-ctrl-btn">_</span>
+              <span class="win95-ctrl-btn">□</span>
+              <span class="win95-ctrl-btn">X</span>
+            </div>
+          </div>
+
+          <div class="win95-menubar">
+            <div class="win95-menu-items">
+              <span><u>E</u>spelho</span>
+              <span><u>F</u>undo_Xadrez</span>
+            </div>
+            <div style="display:flex;gap:0.25rem;" title="Trocar estampa xadrez do espelho">
+              <button type="button" class="btn btn-white btn-sm" data-stage-theme="theme-pink">Xadrez Azul</button>
+              <button type="button" class="btn btn-white btn-sm" data-stage-theme="theme-lilac">Xadrez Bege</button>
+            </div>
+          </div>
+
+          <div class="window-body">
+            <!-- Medidor de Match Anos 90 -->
+            <div class="match-meter-box">
+              <span class="match-badge" id="matchScoreBadge">💙 99% MATCH!</span>
+              <span class="match-text" id="matchCommentText">Harmonia 90s Perfeita: Azul Royal, Bege &amp; Cinza!</span>
+            </div>
+
+            <!-- Palco Xadrez com a Combinação Completa -->
+            <div id="plaidStage" class="plaid-stage theme-pink">
+              <div class="outfit-canvas">
+                <!-- Coluna Principal: Blusa + Calça/Saia/Short + Sapatos -->
+                <div class="mannequin-stack">
+                  <div class="slot-card" id="slotTopCard" title="Clique para trocar a Blusa">
+                    <img id="previewTopImg" class="slot-thumb" src="" alt="Blusa selecionada" />
+                    <div class="slot-details">
+                      <span class="slot-label">1. Blusa Escolhida</span>
+                      <strong class="slot-title" id="previewTopName">—</strong>
+                      <span class="slot-sub" id="previewTopTag">—</span>
+                    </div>
+                  </div>
+
+                  <div class="slot-card" id="slotBottomCard" title="Clique para trocar Calça, Saia ou Short">
+                    <img id="previewBottomImg" class="slot-thumb" src="" alt="Parte de baixo selecionada" />
+                    <div class="slot-details">
+                      <span class="slot-label" id="previewBottomTypeLabel">2. Saia / Calça / Short</span>
+                      <strong class="slot-title" id="previewBottomName">—</strong>
+                      <span class="slot-sub" id="previewBottomTag">—</span>
+                    </div>
+                  </div>
+
+                  <div class="slot-card" id="slotShoesCard" title="Clique para trocar os Sapatos">
+                    <img id="previewShoesImg" class="slot-thumb" src="" alt="Sapatos selecionados" />
+                    <div class="slot-details">
+                      <span class="slot-label">3. Sapatos Escolhidos</span>
+                      <strong class="slot-title" id="previewShoesName">—</strong>
+                      <span class="slot-sub" id="previewShoesTag">—</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Coluna Lateral: Acessórios Adicionados -->
+                <div class="accessories-column">
+                  <div class="acc-col-header">🎀 Acessórios (<span id="accCountLabel">0</span>)</div>
+                  <div id="previewAccessoriesList" class="acc-mini-list">
+                    <!-- Preenchido via JS -->
+                  </div>
+                  <button type="button" id="btnGoToAccessories" class="btn btn-lilac btn-sm" style="margin-top:auto;">
+                    + Acessórios
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões: Combinou / Não Combinou + Trocar Peça por Outra -->
+            <div class="verdict-bar">
+              <button type="button" id="btnCombinou" class="btn btn-combinou">
+                👍 Combinou!
+              </button>
+              <button type="button" id="btnNaoCombinou" class="btn btn-nao-combinou">
+                👎 Não Combinou (Trocar)
+              </button>
+            </div>
+
+            <div id="verdictFeedback" class="verdict-feedback hidden"></div>
+
+            <!-- Painel rápido para trocar qualquer peça por outra -->
+            <div id="swapDrawer" class="swap-drawer hidden">
+              <span class="swap-drawer-title">🔄 Escolha qual peça deseja trocar por outra:</span>
+              <div class="swap-actions-grid">
+                <button type="button" class="btn btn-white btn-sm" data-swap-cat="tops">👚 Trocar Blusa</button>
+                <button type="button" class="btn btn-white btn-sm" data-swap-cat="bottoms">👗 Trocar Saia/Calça/Short</button>
+                <button type="button" class="btn btn-white btn-sm" data-swap-cat="shoes">👢 Trocar Sapato/Bota</button>
+                <button type="button" class="btn btn-white btn-sm" data-swap-cat="accessories">🎀 Trocar Acessório</button>
+                <button type="button" class="btn btn-lilac btn-sm" id="btnSwapAll">🎲 Trocar Tudo</button>
+              </div>
+            </div>
+
+            <!-- Formulário para Salvar em "4. Meus Looks" -->
+            <form id="saveLookForm" class="save-look-box">
+              <label for="lookNameInput" style="font-family:var(--font-pixel);font-size:0.7rem;font-weight:700;color:var(--pink-deep);text-transform:uppercase;">
+                💾 Salvar Combinação em C:\4_MEUS_LOOKS\:
+              </label>
+              <div class="save-inputs-row">
+                <input
+                  type="text"
+                  id="lookNameInput"
+                  placeholder="Nome (ex: Patricinha Xadrez 95)"
+                  required
+                />
+                <select id="lookOccasionSelect">
+                  <option value="Colegial Chic 90s">🎀 Colegial Chic 90s</option>
+                  <option value="Shopping com as Amigas">🛍️ Shopping com as Amigas</option>
+                  <option value="Encontro Romântico">💌 Encontro Romântico</option>
+                  <option value="Festa Anos 90">✨ Festa Anos 90</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-pink" style="width:100%;">
+                💾 Salvar Meu Look Favorito (.LOOK)
+              </button>
+              <div id="saveToastMsg" class="toast-msg"></div>
+            </form>
+          </div>
+
+          <div class="win95-statusbar">
+            <div class="win95-status-cell">Espelho Virtual 3D: Ativo</div>
+            <div class="win95-status-cell">Match: 99%</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. MEUS LOOKS: ÁREA PARA VISUALIZAR AS COMBINAÇÕES SALVAS
+         ====================================================================== -->
+    <section id="secMeusLooks" class="page-section window-90s saved-looks-section" aria-label="4. Meus Looks — Combinações Salvas">
+      <div class="window-titlebar">
+        <div class="window-title-left">
+          <span>📁</span>
+          <h2 class="window-title">C:\WINDOWS95\4_MEUS_LOOKS\ — Área para Visualizar as Combinações Salvas</h2>
+        </div>
+        <div class="win95-controls">
+          <span class="win95-ctrl-btn">_</span>
+          <span class="win95-ctrl-btn">□</span>
+          <span class="win95-ctrl-btn">X</span>
+        </div>
+      </div>
+
+      <div class="win95-menubar">
+        <div class="win95-menu-items">
+          <span><u>A</u>rquivo</span>
+          <span><u>L</u>ooks_Salvos</span>
+          <span><u>E</u>xibir</span>
+        </div>
+        <span style="font-family:var(--font-pixel);font-size:0.72rem;font-weight:700;color:var(--pink-deep);" id="savedTotalLabel">0 looks salvos</span>
+      </div>
+
+      <div class="window-body">
+        <div id="savedLooksGrid" class="saved-looks-grid">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <div class="win95-statusbar">
+        <div class="win95-status-cell">Pasta 4. Meus Looks: Clique em "Vestir no Espelho" para abrir um arquivo .LOOK</div>
+        <div class="win95-status-cell">Disco C:\ Livre</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA DE TAREFAS INFERIOR CLÁSSICA DO WINDOWS 95 -->
+  <footer class="win95-taskbar" aria-label="Barra de Tarefas Windows 95">
+    <div class="win95-taskbar-left">
+      <a href="#secInicio" class="win95-start-btn">🌸 Iniciar</a>
+      <a href="#secInicio" class="win95-task-tab">💻 1. Início.exe</a>
+      <a href="#secCloset" class="win95-task-tab">👗 2. Closet.exe</a>
+      <a href="#secMontagem" class="win95-task-tab">✨ 3. Montagem.exe</a>
+      <a href="#secMeusLooks" class="win95-task-tab">📁 4. Meus_Looks</a>
+    </div>
+    <div class="win95-systray" id="pwaStatusTray">
+      📲 PWA Pronto • Offline OK
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

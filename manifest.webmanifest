@@ -1,0 +1,26 @@
+{
+  "name": "90s Dream Closet — Windows 95 Fashion OS",
+  "short_name": "90s Closet",
+  "description": "Montador de looks anos 90 com estética Windows 95, animal print de zebra e catálogo completo de roupas, botas, conjuntos e acessórios.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
