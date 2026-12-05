@@ -325,9 +325,14 @@
                   <div id="previewAccessoriesList" class="acc-mini-list">
                     <!-- Preenchido via JS -->
                   </div>
-                  <button type="button" id="btnGoToAccessories" class="btn btn-lilac btn-sm" style="margin-top:auto;">
-                    + Acessórios
-                  </button>
+                  <div style="display:flex;flex-direction:column;gap:0.35rem;margin-top:auto;">
+                    <button type="button" id="btnGoToAccessories" class="btn btn-lilac btn-sm">
+                      + Acessórios
+                    </button>
+                    <button type="button" id="btnClearAccessories" class="btn btn-white btn-sm" title="Excluir todos os acessórios do look">
+                      🗑️ Excluir Acessórios
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -352,6 +357,7 @@
                 <button type="button" class="btn btn-white btn-sm" data-swap-cat="bottoms">👗 Trocar Saia/Calça/Short</button>
                 <button type="button" class="btn btn-white btn-sm" data-swap-cat="shoes">👢 Trocar Sapato/Bota</button>
                 <button type="button" class="btn btn-white btn-sm" data-swap-cat="accessories">🎀 Trocar Acessório</button>
+                <button type="button" class="btn btn-white btn-sm" id="btnSwapRemoveAcc">🗑️ Excluir Acessórios</button>
                 <button type="button" class="btn btn-lilac btn-sm" id="btnSwapAll">🎲 Trocar Tudo</button>
               </div>
             </div>

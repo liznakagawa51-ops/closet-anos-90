@@ -544,8 +544,20 @@ function renderMirrorPreview() {
             <span style="display:block;color:var(--text-main);">${acc.name}</span>
             <small style="color:var(--pink-deep);font-size:0.65rem;">${acc.palette}</small>
           </div>
+          <button type="button" class="win95-ctrl-btn" data-remove-acc="${acc.id}" title="Excluir este acessório">X</button>
         `;
         accList.appendChild(div);
+      });
+
+      accList.querySelectorAll('[data-remove-acc]').forEach((rmBtn) => {
+        rmBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const accId = rmBtn.getAttribute('data-remove-acc');
+          currentOutfit.accessoryIds = currentOutfit.accessoryIds.filter((id) => id !== accId);
+          renderWardrobeGrid();
+          renderFullClosetCatalog();
+          renderMirrorPreview();
+        });
       });
     }
   }
@@ -817,6 +829,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  const clearAllAccessories = () => {
+    currentOutfit.accessoryIds = [];
+    renderWardrobeGrid();
+    renderFullClosetCatalog();
+    renderMirrorPreview();
+    if (verdictFeedback) {
+      verdictFeedback.classList.remove('hidden');
+      verdictFeedback.style.color = 'var(--pink-deep)';
+      verdictFeedback.textContent = '🗑️ Acessórios excluídos da montagem!';
+    }
+  };
+
+  const btnClearAcc = document.getElementById('btnClearAccessories');
+  const btnSwapRemoveAcc = document.getElementById('btnSwapRemoveAcc');
+  if (btnClearAcc) btnClearAcc.addEventListener('click', clearAllAccessories);
+  if (btnSwapRemoveAcc) btnSwapRemoveAcc.addEventListener('click', clearAllAccessories);
 
   // Botão Look Clássico
   const btnReset = document.getElementById('btnResetLook');
