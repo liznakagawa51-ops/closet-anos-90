@@ -1208,6 +1208,112 @@ body {
   white-space: nowrap;
 }
 
+/* ==========================================================================
+   SISTEMA DE LOGIN WINDOWS 95 (CLULESS.EXE)
+   ========================================================================== */
+.auth-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--win-shell);
+  border-top: 1.5px solid var(--win-shadow);
+  border-left: 1.5px solid var(--win-shadow);
+  border-right: 1.5px solid var(--win-hi);
+  border-bottom: 1.5px solid var(--win-hi);
+  padding: 0.22rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.win95-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 41, 59, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.win95-modal-window {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-tabs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.auth-tab-btn {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.48rem;
+  background: var(--win-shell);
+  border-top: 2px solid var(--win-hi);
+  border-left: 2px solid var(--win-hi);
+  border-right: 2px solid var(--win-dkshadow);
+  border-bottom: 2px solid var(--win-dkshadow);
+  color: var(--text-main);
+}
+
+.auth-tab-btn.active {
+  background: var(--pink-pastel);
+  border-top: 2px solid var(--win-dkshadow);
+  border-left: 2px solid var(--win-dkshadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  color: var(--pink-deep);
+}
+
+.win95-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-bottom: 0.75rem;
+}
+
+.win95-form-group label {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+}
+
+.win95-form-group input {
+  padding: 0.5rem 0.65rem;
+  background: #ffffff;
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-hi);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.auth-msg-box {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  min-height: 1.1rem;
+  margin-bottom: 0.65rem;
+}
+
 @media (max-width: 1020px) {
   .workspace-grid,
   .hero-inicio-inner {

@@ -913,5 +913,145 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ============================================================================
+  // SISTEMA DE LOGIN / CADASTRO & SESSÃO NO CLULESS
+  // ============================================================================
+  const USERS_DB_KEY = 'cluless_users_db_v1';
+  const ACTIVE_USER_KEY = 'cluless_active_user_v1';
+
+  const loginModal = document.getElementById('loginModal');
+  const btnOpenLogin = document.getElementById('btnOpenLogin');
+  const btnCloseLogin = document.getElementById('btnCloseLogin');
+  const btnCancelLogin = document.getElementById('btnCancelLogin');
+  const userSessionBox = document.getElementById('userSessionBox');
+  const loggedUserLabel = document.getElementById('loggedUserLabel');
+  const btnLogoutApp = document.getElementById('btnLogoutApp');
+  const tabLoginMode = document.getElementById('tabLoginMode');
+  const tabRegisterMode = document.getElementById('tabRegisterMode');
+  const authNameGroup = document.getElementById('authNameGroup');
+  const btnSubmitAuth = document.getElementById('btnSubmitAuth');
+  const appAuthForm = document.getElementById('appAuthForm');
+  const appAuthMsg = document.getElementById('appAuthMsg');
+  const heroWelcomeTitle = document.getElementById('heroWelcomeTitle');
+  const heroGreetingTag = document.getElementById('heroGreetingTag');
+
+  let authMode = 'login';
+
+  function getUsersDb() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveUsersDb(users) {
+    try {
+      localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+    } catch (e) {}
+  }
+
+  function applySessionUI() {
+    let activeUser = null;
+    try {
+      activeUser = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || 'null');
+    } catch (e) {}
+
+    if (activeUser && activeUser.email) {
+      if (btnOpenLogin) btnOpenLogin.classList.add('hidden');
+      if (userSessionBox) userSessionBox.classList.remove('hidden');
+      if (loggedUserLabel) loggedUserLabel.textContent = `👤 ${activeUser.name || activeUser.email}`;
+      if (heroGreetingTag) heroGreetingTag.textContent = `1. Início • Sessão Ativa: ${activeUser.name || activeUser.email}`;
+      if (heroWelcomeTitle) {
+        heroWelcomeTitle.innerHTML = `Bem-vinda de volta, <span>${activeUser.name || 'Fashionista'}</span> 💙`;
+      }
+    } else {
+      if (btnOpenLogin) btnOpenLogin.classList.remove('hidden');
+      if (userSessionBox) userSessionBox.classList.add('hidden');
+      if (heroGreetingTag) heroGreetingTag.textContent = '1. Início • Sistema Operacional de Moda Anos 90';
+      if (heroWelcomeTitle) {
+        heroWelcomeTitle.innerHTML = 'Bem-vinda ao seu computador de looks <span>Windows 95</span> 💙';
+      }
+    }
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    if (tabLoginMode) tabLoginMode.classList.toggle('active', mode === 'login');
+    if (tabRegisterMode) tabRegisterMode.classList.toggle('active', mode === 'register');
+    if (authNameGroup) authNameGroup.classList.toggle('hidden', mode !== 'register');
+    if (btnSubmitAuth) {
+      btnSubmitAuth.textContent = mode === 'register' ? '✨ Criar Conta no Cluless' : '🔑 Entrar no Cluless';
+    }
+    if (appAuthMsg) appAuthMsg.textContent = '';
+  }
+
+  if (btnOpenLogin && loginModal) {
+    btnOpenLogin.addEventListener('click', () => {
+      setAuthMode('login');
+      loginModal.classList.remove('hidden');
+    });
+  }
+  if (btnCloseLogin && loginModal) {
+    btnCloseLogin.addEventListener('click', () => loginModal.classList.add('hidden'));
+  }
+  if (btnCancelLogin && loginModal) {
+    btnCancelLogin.addEventListener('click', () => loginModal.classList.add('hidden'));
+  }
+  if (tabLoginMode) tabLoginMode.addEventListener('click', () => setAuthMode('login'));
+  if (tabRegisterMode) tabRegisterMode.addEventListener('click', () => setAuthMode('register'));
+
+  if (appAuthForm && loginModal) {
+    appAuthForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('appAuthName')?.value || '').trim();
+      const email = (document.getElementById('appAuthEmail')?.value || '').trim().toLowerCase();
+      const pass = document.getElementById('appAuthPass')?.value || '';
+      const users = getUsersDb();
+
+      if (authMode === 'register') {
+        if (!name) {
+          if (appAuthMsg) appAuthMsg.textContent = '⚠️ Digite seu nome ou apelido para criar a conta.';
+          return;
+        }
+        if (users.some((u) => u.email === email)) {
+          if (appAuthMsg) appAuthMsg.textContent = '⚠️ Este e-mail já está cadastrado. Faça login!';
+          return;
+        }
+        const newUser = { name, email, pass };
+        users.push(newUser);
+        saveUsersDb(users);
+        localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({ name, email }));
+        applySessionUI();
+        appAuthForm.reset();
+        loginModal.classList.add('hidden');
+      } else {
+        const found = users.find((u) => u.email === email && u.pass === pass);
+        if (!found) {
+          // Se ainda não existir usuário cadastrado, orienta ou verifica
+          if (users.length === 0) {
+            if (appAuthMsg) appAuthMsg.textContent = '⚠️ Nenhuma conta criada ainda. Clique em "✨ Criar Conta" acima!';
+          } else {
+            if (appAuthMsg) appAuthMsg.textContent = '⚠️ E-mail ou senha incorretos.';
+          }
+          return;
+        }
+        localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({ name: found.name, email: found.email }));
+        applySessionUI();
+        appAuthForm.reset();
+        loginModal.classList.add('hidden');
+      }
+    });
+  }
+
+  if (btnLogoutApp) {
+    btnLogoutApp.addEventListener('click', () => {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+      applySessionUI();
+    });
+  }
+
+  applySessionUI();
 });
 

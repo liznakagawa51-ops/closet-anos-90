@@ -40,6 +40,13 @@
         <button type="button" id="btnInstallPwa" class="btn btn-pink btn-sm" title="Instalar como aplicativo PWA no celular ou computador">
           📲 Instalar App
         </button>
+        <button type="button" id="btnOpenLogin" class="btn btn-white btn-sm" title="Entrar ou criar conta no Cluless">
+          🔑 Entrar / Cadastro
+        </button>
+        <div id="userSessionBox" class="auth-user-pill hidden">
+          <span id="loggedUserLabel">👤 Usuária</span>
+          <button type="button" id="btnLogoutApp" class="btn btn-white btn-sm" style="padding:0.18rem 0.45rem;font-size:0.68rem;">Sair</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -75,8 +82,8 @@
       <div class="window-body">
         <div class="hero-inicio-inner">
           <div class="hero-inicio-content">
-            <span class="hero-eyebrow">1. Início • Sistema Operacional de Moda Anos 90</span>
-            <h2>Bem-vinda ao seu computador de looks <span>Windows 95</span> 💙</h2>
+            <span class="hero-eyebrow" id="heroGreetingTag">1. Início • Sistema Operacional de Moda Anos 90</span>
+            <h2 id="heroWelcomeTitle">Bem-vinda ao seu computador de looks <span>Windows 95</span> 💙</h2>
             <p>
               Direto de 1995 para a sua tela! Nosso site recria o icônico computador de montagem de looks dos anos 90 com
               janelas 3D delicadas sobre um fundo <strong>xadrez azulado com branco</strong> e peças em
@@ -434,6 +441,61 @@
       📲 PWA Pronto • Offline OK
     </div>
   </footer>
+
+  <!-- MODAL WINDOWS 95 DE LOGIN / CADASTRO (C:\CLULESS\LOGIN.EXE) -->
+  <div id="loginModal" class="win95-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="window-90s win95-modal-window">
+      <div class="window-titlebar">
+        <div class="window-title-left">
+          <span>🔑</span>
+          <h2 class="window-title" id="loginModalTitle">C:\CLULESS\LOGIN.EXE — Acesso ao Closet</h2>
+        </div>
+        <div class="win95-controls">
+          <button type="button" id="btnCloseLogin" class="win95-ctrl-btn" aria-label="Fechar">X</button>
+        </div>
+      </div>
+
+      <div class="window-body">
+        <div class="auth-tabs-row">
+          <button type="button" class="auth-tab-btn active" id="tabLoginMode">🔑 Entrar</button>
+          <button type="button" class="auth-tab-btn" id="tabRegisterMode">✨ Criar Conta</button>
+        </div>
+
+        <form id="appAuthForm">
+          <div class="win95-form-group hidden" id="authNameGroup">
+            <label for="appAuthName">Seu Nome / Apelido *</label>
+            <input type="text" id="appAuthName" placeholder="Ex: Cher, Liz..." />
+          </div>
+
+          <div class="win95-form-group">
+            <label for="appAuthEmail">E-mail *</label>
+            <input type="email" id="appAuthEmail" required placeholder="voce@cluless.com" />
+          </div>
+
+          <div class="win95-form-group">
+            <label for="appAuthPass">Senha *</label>
+            <input type="password" id="appAuthPass" required minlength="4" placeholder="Mínimo 4 caracteres" />
+          </div>
+
+          <div id="appAuthMsg" class="auth-msg-box"></div>
+
+          <div style="display:flex;gap:0.5rem;">
+            <button type="submit" id="btnSubmitAuth" class="btn btn-pink" style="flex:1;">
+              🔑 Entrar no Cluless
+            </button>
+            <button type="button" id="btnCancelLogin" class="btn btn-white">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="win95-statusbar">
+        <div class="win95-status-cell">Sessão local segura no seu navegador</div>
+        <div class="win95-status-cell">Cluless OS</div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
