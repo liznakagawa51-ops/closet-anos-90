@@ -1,4 +1,4 @@
-const CACHE_NAME = '90s-dream-closet-pwa-v1';
+const CACHE_NAME = 'cluless-pwa-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
